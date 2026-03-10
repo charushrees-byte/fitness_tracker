@@ -1,0 +1,57 @@
+<ng-container *ngIf="!isLoading; else loadingState">
+  <ng-container *ngIf="workout; else errorState">
+    <section class="detail-hero surface-card">
+      <div>
+        <p class="eyebrow">Workout Plan</p>
+        <h1>{{ workout.title }}</h1>
+        <p class="muted">{{ workout.description }}</p>
+      </div>
+      <div class="hero-stats">
+        <span><mat-icon>timer</mat-icon> {{ workout.duration }} min</span>
+        <span><mat-icon>local_fire_department</mat-icon> {{ workout.caloriesPerSession }} kcal</span>
+        <span><mat-icon>fitness_center</mat-icon> {{ workout.difficulty }}</span>
+      </div>
+      <div class="hero-actions">
+        <a mat-flat-button color="primary" [routerLink]="['/tracker']" [queryParams]="{ workoutId: workout.id }">Log This Workout</a>
+        <a mat-stroked-button routerLink="/workouts">Back to Library</a>
+      </div>
+    </section>
+
+    <section class="equipment surface-card">
+      <h3 class="panel-title">
+        <mat-icon>inventory_2</mat-icon>
+        Equipment
+      </h3>
+      <mat-chip-set>
+        <mat-chip *ngFor="let item of workout.equipment">{{ item }}</mat-chip>
+      </mat-chip-set>
+    </section>
+
+    <section class="exercise-grid">
+      <article class="exercise-item surface-card" *ngFor="let exercise of workout.exercises; let idx = index">
+        <div class="exercise-index">{{ idx + 1 }}</div>
+        <div>
+          <h3>{{ exercise.name }}</h3>
+          <p class="muted">{{ formatExercisePlan(exercise) }}</p>
+          <p class="note" *ngIf="exercise.notes">{{ exercise.notes }}</p>
+          <a *ngIf="exercise.videoUrl" [href]="exercise.videoUrl" target="_blank" rel="noopener noreferrer">View exercise demo</a>
+        </div>
+      </article>
+    </section>
+  </ng-container>
+</ng-container>
+
+<ng-template #loadingState>
+  <section class="loading surface-card">
+    <mat-spinner diameter="40"></mat-spinner>
+    <p>Loading workout details...</p>
+  </section>
+</ng-template>
+
+<ng-template #errorState>
+  <section class="error-state surface-card">
+    <h2>Workout Not Available</h2>
+    <p class="muted">{{ loadError || 'The requested workout could not be found.' }}</p>
+    <a mat-flat-button color="primary" routerLink="/workouts">Back to Workout Library</a>
+  </section>
+</ng-template>

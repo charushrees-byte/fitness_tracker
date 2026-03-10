@@ -1,0 +1,202 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Charushree",
+      "age": 27,
+      "heightCm": 165,
+      "weight": 62,
+      "targetWeight": 58,
+      "fitnessGoal": "Build strength, improve mobility, and stay consistent",
+      "weeklyWorkoutTarget": 4,
+      "dailyCalorieTarget": 2100
+    }
+  ],
+  "workouts": [
+    {
+      "id": "1",
+      "title": "Upper Body Strength Builder",
+      "category": "Strength",
+      "difficulty": "Intermediate",
+      "duration": 50,
+      "caloriesPerSession": 420,
+      "description": "Progressive push-pull routine focused on chest, back, and shoulders with short rest intervals.",
+      "equipment": ["Dumbbells", "Bench", "Resistance Bands"],
+      "exercises": [
+        { "name": "Dumbbell Bench Press", "sets": 4, "reps": 10, "restSec": 75, "videoUrl": "https://www.youtube.com/watch?v=VmB1G1K7v94" },
+        { "name": "Bent Over Rows", "sets": 4, "reps": 12, "restSec": 75, "videoUrl": "https://www.youtube.com/watch?v=FWJR5Ve8bnQ" },
+        { "name": "Standing Shoulder Press", "sets": 3, "reps": 10, "restSec": 60, "videoUrl": "https://www.youtube.com/watch?v=qEwKCR5JCog" },
+        { "name": "Band Face Pull", "sets": 3, "reps": 15, "restSec": 45, "notes": "Slow eccentric on each rep." }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "HIIT Fat Burner",
+      "category": "HIIT",
+      "difficulty": "Advanced",
+      "duration": 28,
+      "caloriesPerSession": 380,
+      "description": "High-intensity intervals combining bodyweight drills and cardio bursts to maximize calorie burn.",
+      "equipment": ["Mat", "Timer"],
+      "exercises": [
+        { "name": "Burpees", "durationSec": 40, "restSec": 20, "notes": "Explosive jump on each rep." },
+        { "name": "Mountain Climbers", "durationSec": 40, "restSec": 20 },
+        { "name": "Jump Squats", "durationSec": 40, "restSec": 20 },
+        { "name": "High Knees", "durationSec": 40, "restSec": 20 }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Core Stability Circuit",
+      "category": "Core",
+      "difficulty": "Beginner",
+      "duration": 25,
+      "caloriesPerSession": 220,
+      "description": "Low-impact core workout to improve trunk strength, posture, and stability.",
+      "equipment": ["Mat"],
+      "exercises": [
+        { "name": "Dead Bug", "sets": 3, "reps": 12, "restSec": 30 },
+        { "name": "Plank", "durationSec": 45, "restSec": 30 },
+        { "name": "Glute Bridge", "sets": 3, "reps": 15, "restSec": 30 },
+        { "name": "Side Plank", "durationSec": 30, "restSec": 20 }
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Zone 2 Cardio Endurance",
+      "category": "Cardio",
+      "difficulty": "Beginner",
+      "duration": 40,
+      "caloriesPerSession": 330,
+      "description": "Steady state cardio session to build endurance and support recovery days.",
+      "equipment": ["Treadmill or Bike"],
+      "exercises": [
+        { "name": "Warm Up Walk", "durationSec": 300 },
+        { "name": "Steady Pace Cardio", "durationSec": 1800, "notes": "Maintain conversational pace." },
+        { "name": "Cooldown", "durationSec": 300 }
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Mobility Reset Flow",
+      "category": "Mobility",
+      "difficulty": "Beginner",
+      "duration": 20,
+      "caloriesPerSession": 140,
+      "description": "Daily mobility routine for hips, shoulders, and thoracic spine.",
+      "equipment": ["Mat", "Foam Roller"],
+      "exercises": [
+        { "name": "World's Greatest Stretch", "durationSec": 60, "restSec": 15 },
+        { "name": "Hip Openers", "durationSec": 75, "restSec": 15 },
+        { "name": "Thoracic Rotations", "durationSec": 60, "restSec": 15 },
+        { "name": "Foam Roll Sequence", "durationSec": 180 }
+      ]
+    },
+    {
+      "id": "6",
+      "title": "Lower Body Power Day",
+      "category": "Strength",
+      "difficulty": "Advanced",
+      "duration": 55,
+      "caloriesPerSession": 460,
+      "description": "Leg and posterior-chain focused training with compound lifts and accessory work.",
+      "equipment": ["Barbell", "Kettlebell", "Rack"],
+      "exercises": [
+        { "name": "Back Squat", "sets": 5, "reps": 5, "restSec": 120 },
+        { "name": "Romanian Deadlift", "sets": 4, "reps": 8, "restSec": 90 },
+        { "name": "Walking Lunges", "sets": 3, "reps": 12, "restSec": 60 },
+        { "name": "Kettlebell Swing", "sets": 3, "reps": 20, "restSec": 45 }
+      ]
+    }
+  ],
+  "progress": [
+    {
+      "id": "1",
+      "userId": "1",
+      "workoutId": "1",
+      "date": "2026-03-03",
+      "caloriesBurned": 430,
+      "duration": 52,
+      "perceivedEffort": 8,
+      "completedExercises": 4,
+      "notes": "Strong presses, slight shoulder fatigue in final set."
+    },
+    {
+      "id": "2",
+      "userId": "1",
+      "workoutId": "4",
+      "date": "2026-03-04",
+      "caloriesBurned": 300,
+      "duration": 38,
+      "perceivedEffort": 5,
+      "completedExercises": 3,
+      "notes": "Kept heart rate in zone 2 throughout."
+    },
+    {
+      "id": "3",
+      "userId": "1",
+      "workoutId": "3",
+      "date": "2026-03-05",
+      "caloriesBurned": 210,
+      "duration": 27,
+      "perceivedEffort": 6,
+      "completedExercises": 4,
+      "notes": "Core felt stable, improved plank hold."
+    },
+    {
+      "id": "4",
+      "userId": "1",
+      "workoutId": "2",
+      "date": "2026-03-06",
+      "caloriesBurned": 390,
+      "duration": 29,
+      "perceivedEffort": 9,
+      "completedExercises": 4,
+      "notes": "Very intense finisher, needed extra hydration."
+    },
+    {
+      "id": "5",
+      "userId": "1",
+      "workoutId": "5",
+      "date": "2026-03-07",
+      "caloriesBurned": 145,
+      "duration": 20,
+      "perceivedEffort": 4,
+      "completedExercises": 4,
+      "notes": "Good recovery day session."
+    },
+    {
+      "id": "6",
+      "userId": "1",
+      "workoutId": "6",
+      "date": "2026-03-08",
+      "caloriesBurned": 470,
+      "duration": 56,
+      "perceivedEffort": 9,
+      "completedExercises": 4,
+      "notes": "Squat depth and tempo were solid."
+    },
+    {
+      "id": "7",
+      "userId": "1",
+      "workoutId": "4",
+      "date": "2026-03-09",
+      "caloriesBurned": 320,
+      "duration": 40,
+      "perceivedEffort": 6,
+      "completedExercises": 3,
+      "notes": "Smooth run with controlled breathing."
+    },
+    {
+      "id": "8",
+      "userId": "1",
+      "workoutId": "1",
+      "date": "2026-03-10",
+      "caloriesBurned": 410,
+      "duration": 50,
+      "perceivedEffort": 8,
+      "completedExercises": 4,
+      "notes": "Increased weight on rows by 2.5kg."
+    }
+  ]
+}

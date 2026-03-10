@@ -1,0 +1,104 @@
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap');
+
+:root {
+  --font-display: 'Sora', sans-serif;
+  --font-body: 'Manrope', sans-serif;
+
+  --ink-900: #102326;
+  --ink-800: #1d363a;
+  --ink-700: #35545a;
+  --ink-500: #5a7a80;
+
+  --teal-700: #0e655f;
+  --teal-600: #127c74;
+  --teal-500: #19a398;
+
+  --sun-600: #ec6e2d;
+  --sun-500: #ff8a3c;
+  --sun-300: #ffc287;
+
+  --card: rgba(255, 255, 255, 0.8);
+  --card-border: rgba(16, 35, 38, 0.08);
+  --shadow-soft: 0 18px 45px -25px rgba(16, 35, 38, 0.5);
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(circle at 8% 0%, rgba(25, 163, 152, 0.2), transparent 32%),
+    radial-gradient(circle at 94% 8%, rgba(255, 138, 60, 0.24), transparent 29%),
+    linear-gradient(160deg, #f8fffd 0%, #eef7f4 54%, #fff5eb 100%);
+  color: var(--ink-800);
+  font-family: var(--font-body);
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--ink-900);
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+.surface-card {
+  animation: fade-up 500ms ease both;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 1.2rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.panel-title {
+  align-items: center;
+  display: flex;
+  font-size: 1.2rem;
+  gap: 0.5rem;
+}
+
+.muted {
+  color: var(--ink-500);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mat-mdc-form-field {
+  width: 100%;
+}
+
+.mat-mdc-card {
+  border-radius: 1rem !important;
+}

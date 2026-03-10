@@ -1,0 +1,140 @@
+.library-hero {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  justify-content: space-between;
+  padding: 1.2rem;
+}
+
+.library-hero h1 {
+  font-size: clamp(1.35rem, 3vw, 1.95rem);
+  margin-bottom: 0.35rem;
+}
+
+.eyebrow {
+  color: var(--teal-700);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  margin-bottom: 0.45rem;
+  text-transform: uppercase;
+}
+
+.filters {
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: 1fr;
+  margin-top: 1rem;
+  padding: 1rem;
+}
+
+.duration-filter {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.58);
+  border: 1px solid rgba(16, 35, 38, 0.1);
+  border-radius: 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  padding: 0.72rem;
+}
+
+.duration-filter label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.duration-filter div {
+  align-items: center;
+  display: flex;
+  gap: 0.7rem;
+}
+
+.duration-filter input[type='range'] {
+  accent-color: var(--teal-600);
+  width: 170px;
+}
+
+.warning-message {
+  background: #fff0dd;
+  border: 1px solid #ffc183;
+  border-radius: 0.8rem;
+  color: #7f4f1f;
+  margin-top: 0.9rem;
+  padding: 0.7rem 0.9rem;
+}
+
+.cards-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  margin-top: 1rem;
+}
+
+.workout-card {
+  animation: fade-up 420ms ease both;
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(16, 35, 38, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.workout-card:nth-child(2n) {
+  animation-delay: 80ms;
+}
+
+.workout-card:nth-child(3n) {
+  animation-delay: 120ms;
+}
+
+.description {
+  color: var(--ink-700);
+  margin-bottom: 0.7rem;
+  min-height: 3.1rem;
+}
+
+.stats-row {
+  display: flex;
+  gap: 0.9rem;
+  margin-bottom: 0.7rem;
+}
+
+.stats-row span {
+  align-items: center;
+  color: var(--ink-700);
+  display: inline-flex;
+  font-size: 0.9rem;
+  gap: 0.3rem;
+}
+
+.stats-row mat-icon {
+  font-size: 1rem;
+  height: 1rem;
+  width: 1rem;
+}
+
+mat-card-actions {
+  display: flex;
+  gap: 0.4rem;
+  justify-content: flex-end;
+  padding: 0 1rem 0.8rem;
+}
+
+.loading {
+  align-items: center;
+  display: flex;
+  gap: 0.8rem;
+  justify-content: center;
+  margin-top: 1.4rem;
+  padding: 1.2rem;
+}
+
+@media (min-width: 920px) {
+  .filters {
+    align-items: start;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr auto;
+  }
+}

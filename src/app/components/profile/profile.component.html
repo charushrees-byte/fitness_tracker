@@ -1,0 +1,102 @@
+<ng-container *ngIf="!isLoading; else loadingState">
+  <section class="profile-hero surface-card">
+    <div>
+      <p class="eyebrow">Athlete Profile</p>
+      <h1>Personalize your targets and fitness strategy.</h1>
+      <p class="muted">Keep goals realistic, measurable, and aligned with your training routine.</p>
+    </div>
+  </section>
+
+  <p class="warning-message" *ngIf="loadError">{{ loadError }}</p>
+
+  <section class="profile-layout">
+    <article class="surface-card form-panel">
+      <h2 class="panel-title">
+        <mat-icon>person</mat-icon>
+        Profile Settings
+      </h2>
+
+      <form [formGroup]="profileForm" (ngSubmit)="saveProfile()" class="profile-form">
+        <mat-form-field appearance="outline">
+          <mat-label>Full Name</mat-label>
+          <input matInput formControlName="name">
+        </mat-form-field>
+
+        <div class="split-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Age</mat-label>
+            <input matInput type="number" formControlName="age" min="12" max="90">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Height (cm)</mat-label>
+            <input matInput type="number" formControlName="heightCm" min="120" max="240">
+          </mat-form-field>
+        </div>
+
+        <div class="split-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Current Weight (kg)</mat-label>
+            <input matInput type="number" formControlName="weight" min="35" max="240">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Target Weight (kg)</mat-label>
+            <input matInput type="number" formControlName="targetWeight" min="35" max="240">
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Primary Fitness Goal</mat-label>
+          <textarea matInput rows="2" formControlName="fitnessGoal"></textarea>
+        </mat-form-field>
+
+        <div class="split-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Weekly Workout Target</mat-label>
+            <input matInput type="number" formControlName="weeklyWorkoutTarget" min="1" max="14">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Daily Calorie Target</mat-label>
+            <input matInput type="number" formControlName="dailyCalorieTarget" min="1200" max="5000">
+          </mat-form-field>
+        </div>
+
+        <button mat-flat-button color="primary" type="submit" [disabled]="isSaving">
+          {{ isSaving ? 'Saving...' : 'Save Profile' }}
+        </button>
+      </form>
+    </article>
+
+    <aside class="insights-grid">
+      <article class="surface-card insight-card">
+        <p class="label">BMI</p>
+        <strong>{{ bmi }}</strong>
+        <p class="muted">Target healthy range: 18.5 - 24.9</p>
+      </article>
+
+      <article class="surface-card insight-card">
+        <p class="label">Weight Gap</p>
+        <strong>{{ weightGap }} kg</strong>
+        <p class="muted">Difference between current and target weight</p>
+      </article>
+
+      <article class="surface-card insight-card full">
+        <p class="label">Goal Snapshot</p>
+        <strong>{{ profileForm.controls.weeklyWorkoutTarget.value }} workouts / week</strong>
+        <p class="muted">
+          With your current setup and nutrition target of {{ profileForm.controls.dailyCalorieTarget.value }} kcal/day,
+          you have a measurable weekly plan.
+        </p>
+      </article>
+    </aside>
+  </section>
+</ng-container>
+
+<ng-template #loadingState>
+  <section class="loading surface-card">
+    <mat-spinner diameter="40"></mat-spinner>
+    <p>Loading profile...</p>
+  </section>
+</ng-template>

@@ -1,0 +1,223 @@
+.hero {
+  display: grid;
+  gap: 1.2rem;
+  grid-template-columns: 1fr;
+  padding: 1.35rem;
+}
+
+.eyebrow {
+  color: var(--teal-700);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  margin-bottom: 0.7rem;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(1.55rem, 3.4vw, 2.25rem);
+  line-height: 1.2;
+}
+
+.hero-text {
+  margin-top: 0.7rem;
+  max-width: 60ch;
+}
+
+.hero-progress-meta {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  margin-top: 1rem;
+}
+
+.hero-progress-meta .label {
+  color: var(--ink-500);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.percent-pill {
+  background: rgba(18, 124, 116, 0.13);
+  border-radius: 999px;
+  color: var(--teal-700);
+  font-weight: 700;
+  padding: 0.32rem 0.65rem;
+}
+
+.hero-badge {
+  align-items: flex-start;
+  background: linear-gradient(165deg, rgba(16, 35, 38, 0.95), rgba(14, 101, 95, 0.92));
+  border-radius: 1rem;
+  color: #effffb;
+  display: grid;
+  gap: 0.4rem;
+  padding: 1.1rem;
+}
+
+.hero-badge span {
+  color: #c8f8ed;
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.hero-badge strong {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.hero-badge small {
+  color: #d8fdf4;
+  margin-bottom: 0.35rem;
+}
+
+.warning-message {
+  background: #fff0dd;
+  border: 1px solid #ffc183;
+  border-radius: 0.9rem;
+  color: #7f4f1f;
+  margin-top: 1rem;
+  padding: 0.7rem 0.9rem;
+}
+
+.metrics-grid {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  margin-top: 1rem;
+}
+
+.metric-card {
+  align-items: center;
+  display: flex;
+  gap: 0.8rem;
+  padding: 1rem;
+}
+
+.metric-icon {
+  align-items: center;
+  background: linear-gradient(160deg, rgba(25, 163, 152, 0.16), rgba(255, 138, 60, 0.2));
+  border-radius: 0.8rem;
+  color: var(--teal-700);
+  display: inline-flex;
+  flex-shrink: 0;
+  height: 2.5rem;
+  justify-content: center;
+  width: 2.5rem;
+}
+
+.metric-label {
+  color: var(--ink-500);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.metric-card h2 {
+  font-size: 1.35rem;
+  margin: 0.1rem 0;
+}
+
+.dashboard-grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.chart-panel,
+.recommendations,
+.recent-sessions {
+  padding: 1rem;
+}
+
+.chart-panel header,
+.recommendations header,
+.recent-sessions header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+}
+
+.chart-wrap {
+  height: 260px;
+}
+
+.recommendation-list,
+.session-list {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.recommendation-item {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(16, 35, 38, 0.08);
+  border-radius: 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  padding: 0.75rem;
+  text-decoration: none;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.recommendation-item:hover {
+  box-shadow: 0 12px 25px -22px rgba(16, 35, 38, 0.65);
+  transform: translateY(-2px);
+}
+
+.session-item {
+  align-items: center;
+  border: 1px solid rgba(16, 35, 38, 0.07);
+  border-radius: 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  padding: 0.75rem;
+}
+
+.session-meta {
+  display: grid;
+  font-size: 0.88rem;
+  font-weight: 700;
+  gap: 0.2rem;
+  text-align: right;
+}
+
+.empty-state {
+  border: 1px dashed rgba(16, 35, 38, 0.22);
+  border-radius: 0.9rem;
+  display: grid;
+  gap: 0.65rem;
+  justify-items: start;
+  padding: 1rem;
+}
+
+.loading {
+  align-items: center;
+  display: flex;
+  gap: 0.8rem;
+  justify-content: center;
+  margin-top: 2rem;
+  padding: 1.5rem;
+}
+
+@media (min-width: 940px) {
+  .hero {
+    align-items: stretch;
+    grid-template-columns: minmax(0, 1.5fr) minmax(250px, 0.9fr);
+    padding: 1.8rem;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1.4fr 1fr;
+  }
+
+  .recent-sessions {
+    grid-column: span 2;
+  }
+}

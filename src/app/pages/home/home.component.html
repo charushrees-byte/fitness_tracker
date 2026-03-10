@@ -1,0 +1,119 @@
+<ng-container *ngIf="!isLoading; else loadingState">
+  <section class="hero surface-card">
+    <div class="hero-copy">
+      <p class="eyebrow">Fitness Command Center</p>
+      <h1>{{ user?.name }}, own your next workout.</h1>
+      <p class="muted hero-text">
+        Goal: {{ user?.fitnessGoal }}. Keep momentum through structured plans, measurable progress, and consistent tracking.
+      </p>
+      <div class="hero-progress-meta">
+        <div>
+          <p class="label">Weekly Completion</p>
+          <strong>{{ weeklyCompletionLabel }}</strong>
+        </div>
+        <span class="percent-pill">{{ weeklyCompletionPercent }}%</span>
+      </div>
+      <mat-progress-bar mode="determinate" [value]="weeklyCompletionPercent"></mat-progress-bar>
+    </div>
+
+    <div class="hero-badge">
+      <span>Weekly Target</span>
+      <strong>{{ user?.weeklyWorkoutTarget }} sessions</strong>
+      <small>{{ user?.dailyCalorieTarget }} kcal/day target</small>
+      <a mat-flat-button color="primary" routerLink="/tracker">Track Today</a>
+    </div>
+  </section>
+
+  <p *ngIf="loadError" class="warning-message">{{ loadError }}</p>
+
+  <section class="metrics-grid">
+    <article class="metric-card surface-card" *ngFor="let metric of metrics; let i = index" [style.animationDelay.ms]="i * 70">
+      <div class="metric-icon">
+        <mat-icon>{{ metric.icon }}</mat-icon>
+      </div>
+      <div>
+        <p class="metric-label">{{ metric.label }}</p>
+        <h2>{{ metric.value }}</h2>
+        <p class="muted">{{ metric.hint }}</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="dashboard-grid">
+    <article class="chart-panel surface-card">
+      <header>
+        <h3 class="panel-title">
+          <mat-icon>insights</mat-icon>
+          Weekly Training Volume
+        </h3>
+        <p class="muted">Total minutes trained each day</p>
+      </header>
+      <div class="chart-wrap">
+        <canvas baseChart [data]="weeklyChartData" [options]="weeklyChartOptions" [type]="'bar'"></canvas>
+      </div>
+    </article>
+
+    <article class="surface-card recommendations">
+      <header>
+        <h3 class="panel-title">
+          <mat-icon>auto_awesome</mat-icon>
+          Recommended Workouts
+        </h3>
+        <p class="muted">Curated for your current goal</p>
+      </header>
+
+      <div class="recommendation-list" *ngIf="recommendedWorkouts.length; else noWorkouts">
+        <a class="recommendation-item" *ngFor="let workout of recommendedWorkouts" [routerLink]="['/workout', workout.id]">
+          <div>
+            <strong>{{ workout.title }}</strong>
+            <p class="muted">{{ workout.category }} • {{ workout.duration }} min</p>
+          </div>
+          <mat-chip>{{ workout.difficulty }}</mat-chip>
+        </a>
+      </div>
+    </article>
+
+    <article class="surface-card recent-sessions">
+      <header>
+        <h3 class="panel-title">
+          <mat-icon>history</mat-icon>
+          Recent Sessions
+        </h3>
+        <a mat-button routerLink="/tracker">View all</a>
+      </header>
+
+      <div class="session-list" *ngIf="recentSessions.length; else noSessions">
+        <div class="session-item" *ngFor="let session of recentSessions" [appHighlightCompleted]="session.duration >= 30">
+          <div>
+            <strong>{{ session.workoutTitle }}</strong>
+            <p class="muted">{{ session.date | date: 'mediumDate' }}</p>
+          </div>
+          <div class="session-meta">
+            <span>{{ session.duration }} min</span>
+            <span>{{ session.caloriesBurned }} kcal</span>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+</ng-container>
+
+<ng-template #loadingState>
+  <section class="loading surface-card">
+    <mat-spinner diameter="40"></mat-spinner>
+    <p>Loading your fitness dashboard...</p>
+  </section>
+</ng-template>
+
+<ng-template #noWorkouts>
+  <div class="empty-state">
+    <p class="muted">No workouts available yet. Start by adding data in the mock API.</p>
+  </div>
+</ng-template>
+
+<ng-template #noSessions>
+  <div class="empty-state">
+    <p class="muted">No sessions logged yet. Add your first training session in the tracker.</p>
+    <a mat-flat-button color="primary" routerLink="/tracker">Log First Session</a>
+  </div>
+</ng-template>

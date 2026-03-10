@@ -1,0 +1,20 @@
+<header class="nav-shell">
+  <mat-toolbar class="nav-toolbar">
+    <a routerLink="/dashboard" class="brand" aria-label="Go to dashboard">
+      <span class="brand-mark">PF</span>
+      <span class="brand-text">PulseForge</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a mat-button routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Dashboard</a>
+      <a mat-button routerLink="/workouts" routerLinkActive="active">Workouts</a>
+      <a mat-button routerLink="/tracker" routerLinkActive="active">Tracker</a>
+      <a mat-button routerLink="/profile" routerLinkActive="active">Profile</a>
+    </nav>
+
+    <button mat-flat-button color="primary" routerLink="/tracker" class="log-button">
+      <mat-icon>add_task</mat-icon>
+      Log Session
+    </button>
+  </mat-toolbar>
+</header>

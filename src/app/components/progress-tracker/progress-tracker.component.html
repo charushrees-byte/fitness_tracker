@@ -1,0 +1,146 @@
+<ng-container *ngIf="!isLoading; else loadingState">
+  <section class="tracker-hero surface-card">
+    <div>
+      <p class="eyebrow">Session Tracker</p>
+      <h1>Log workouts and monitor progress over time.</h1>
+      <p class="muted">Track duration, calories, and effort to turn every session into measurable progress.</p>
+    </div>
+  </section>
+
+  <p class="warning-message" *ngIf="loadError">{{ loadError }}</p>
+
+  <section class="tracker-layout">
+    <article class="surface-card entry-panel">
+      <h2 class="panel-title">
+        <mat-icon>playlist_add_check</mat-icon>
+        Add Session
+      </h2>
+
+      <form [formGroup]="trackerForm" (ngSubmit)="submitLog()" class="entry-form">
+        <mat-form-field appearance="outline">
+          <mat-label>Workout</mat-label>
+          <mat-select formControlName="workoutId">
+            <mat-option *ngFor="let workout of workouts" [value]="workout.id">
+              {{ workout.title }} ({{ workout.duration }} min)
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Date</mat-label>
+          <input matInput type="date" formControlName="date">
+        </mat-form-field>
+
+        <div class="form-split">
+          <mat-form-field appearance="outline">
+            <mat-label>Duration (min)</mat-label>
+            <input matInput type="number" formControlName="duration" min="5" max="240">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Calories Burned</mat-label>
+            <input matInput type="number" formControlName="caloriesBurned" min="50" max="3000">
+          </mat-form-field>
+        </div>
+
+        <div class="effort-control">
+          <label for="effort">Perceived Effort</label>
+          <div>
+            <input id="effort" type="range" min="1" max="10" step="1" formControlName="perceivedEffort">
+            <strong>{{ trackerForm.controls.perceivedEffort.value }}/10</strong>
+          </div>
+        </div>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Notes</mat-label>
+          <textarea matInput rows="3" formControlName="notes" placeholder="How did this session feel?"></textarea>
+        </mat-form-field>
+
+        <button mat-flat-button color="primary" type="submit" [disabled]="isSaving">
+          {{ isSaving ? 'Saving...' : 'Save Session' }}
+        </button>
+      </form>
+    </article>
+
+    <article class="summary-grid">
+      <div class="summary-card surface-card">
+        <p class="label">Total Sessions</p>
+        <strong>{{ totalSessions }}</strong>
+      </div>
+      <div class="summary-card surface-card">
+        <p class="label">Calories Logged</p>
+        <strong>{{ totalCalories }}</strong>
+      </div>
+      <div class="summary-card surface-card">
+        <p class="label">Average Duration</p>
+        <strong>{{ averageDuration }} min</strong>
+      </div>
+      <div class="summary-card surface-card">
+        <p class="label">Average Effort</p>
+        <strong>{{ averageEffort }}/10</strong>
+      </div>
+
+      <div class="surface-card chart-card">
+        <h3 class="panel-title">
+          <mat-icon>show_chart</mat-icon>
+          Calories Trend
+        </h3>
+        <div class="chart-wrap">
+          <canvas baseChart [data]="caloriesTrendData" [options]="caloriesTrendOptions" [type]="'line'"></canvas>
+        </div>
+      </div>
+
+      <div class="surface-card chart-card">
+        <h3 class="panel-title">
+          <mat-icon>donut_small</mat-icon>
+          Workout Split
+        </h3>
+        <div class="chart-wrap">
+          <canvas baseChart [data]="categoryBreakdownData" [options]="categoryBreakdownOptions" [type]="'doughnut'"></canvas>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="surface-card session-panel">
+    <header>
+      <h2 class="panel-title">
+        <mat-icon>history</mat-icon>
+        Session History
+      </h2>
+      <span class="muted">{{ sessions.length }} total entries</span>
+    </header>
+
+    <div *ngIf="sessions.length; else noSessions" class="session-list">
+      <article class="session-row" *ngFor="let session of sessions" [appHighlightCompleted]="session.duration >= 30">
+        <div>
+          <strong>{{ session.workoutTitle }}</strong>
+          <p class="muted">{{ session.category }} • {{ session.date | date: 'mediumDate' }}</p>
+          <p class="notes" *ngIf="session.notes">{{ session.notes }}</p>
+        </div>
+
+        <div class="row-meta">
+          <span>{{ session.duration }} min</span>
+          <span>{{ session.caloriesBurned }} kcal</span>
+          <span>Effort {{ session.perceivedEffort }}/10</span>
+          <button mat-icon-button color="warn" type="button" aria-label="Delete session" (click)="removeLog(session.id)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      </article>
+    </div>
+  </section>
+</ng-container>
+
+<ng-template #loadingState>
+  <section class="loading surface-card">
+    <mat-spinner diameter="40"></mat-spinner>
+    <p>Loading tracker data...</p>
+  </section>
+</ng-template>
+
+<ng-template #noSessions>
+  <div class="empty-state">
+    <p class="muted">No sessions yet. Use the form to log your first workout.</p>
+  </div>
+</ng-template>

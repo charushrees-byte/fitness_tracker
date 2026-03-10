@@ -1,0 +1,78 @@
+<section class="library-hero surface-card">
+  <div>
+    <p class="eyebrow">Workout Library</p>
+    <h1>Find a session that matches your goal and energy.</h1>
+    <p class="muted">Search by focus area, filter by level, and keep workouts aligned with your weekly plan.</p>
+  </div>
+  <a mat-flat-button color="primary" routerLink="/tracker">Log Activity</a>
+</section>
+
+<section class="filters surface-card">
+  <mat-form-field appearance="outline">
+    <mat-label>Search</mat-label>
+    <input matInput [(ngModel)]="searchTerm" placeholder="Strength, cardio, core...">
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Category</mat-label>
+    <mat-select [(ngModel)]="selectedCategory">
+      <mat-option value="all">All categories</mat-option>
+      <mat-option *ngFor="let category of categories" [value]="category">{{ category }}</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Difficulty</mat-label>
+    <mat-select [(ngModel)]="selectedDifficulty">
+      <mat-option value="all">All levels</mat-option>
+      <mat-option *ngFor="let difficulty of difficulties" [value]="difficulty">{{ difficulty }}</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <div class="duration-filter">
+    <label for="duration">Max duration</label>
+    <div>
+      <input id="duration" type="range" min="15" max="150" step="5" [(ngModel)]="maxDuration">
+      <span>{{ maxDuration }} min</span>
+    </div>
+  </div>
+
+  <button mat-stroked-button type="button" (click)="resetFilters()">Reset Filters</button>
+</section>
+
+<p class="warning-message" *ngIf="loadError">{{ loadError }}</p>
+
+<section *ngIf="!isLoading; else loadingState" class="cards-grid">
+  <mat-card
+    class="workout-card"
+    *ngFor="let workout of workouts | workoutFilter: searchTerm : selectedCategory : selectedDifficulty : maxDuration"
+  >
+    <mat-card-header>
+      <mat-card-title>{{ workout.title }}</mat-card-title>
+      <mat-card-subtitle>{{ workout.category }} • {{ workout.difficulty }}</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <p class="description">{{ workout.description }}</p>
+      <div class="stats-row">
+        <span><mat-icon>timer</mat-icon> {{ workout.duration }} min</span>
+        <span><mat-icon>local_fire_department</mat-icon> {{ workout.caloriesPerSession }} kcal</span>
+      </div>
+      <mat-chip-set>
+        <mat-chip *ngFor="let item of workout.equipment">{{ item }}</mat-chip>
+      </mat-chip-set>
+    </mat-card-content>
+
+    <mat-card-actions>
+      <a mat-button color="primary" [routerLink]="['/workout', workout.id]">View Details</a>
+      <a mat-stroked-button [routerLink]="['/tracker']" [queryParams]="{ workoutId: workout.id }">Log This</a>
+    </mat-card-actions>
+  </mat-card>
+</section>
+
+<ng-template #loadingState>
+  <section class="loading surface-card">
+    <mat-spinner diameter="40"></mat-spinner>
+    <p>Loading workout plans...</p>
+  </section>
+</ng-template>
